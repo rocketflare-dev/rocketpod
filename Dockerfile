@@ -14,7 +14,8 @@
 # Runs with a read-only root filesystem (Kubernetes `readOnlyRootFilesystem`, AWS ECS Fargate
 # `readonlyRootFilesystem`): the app writes nothing outside /tmp, a declared VOLUME.
 
-ARG NODE_VERSION=26
+# 26.15.1 or later: CVE-2026-143945 (JSON.parse memory corruption) affects 26.x up to 26.15.0.
+ARG NODE_VERSION=26.15.1
 # The AWS RDS global CA bundle (docs/DEPLOY.md, "TLS to Postgres"). Bump both together when AWS
 # rotates it: download into an empty directory, `shasum -a 256 global-bundle.pem`.
 ARG RDS_CA_BUNDLE_URL=https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem

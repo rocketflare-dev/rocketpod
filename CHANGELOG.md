@@ -6,6 +6,11 @@ copy of the kit forward without recreating anything its owner deleted.
 
 If you are running a copy: `pnpm kit:upgrade` tells you which of these you are missing.
 
+## 0.46.4 — 2026-12-18
+
+The image pins Node.js 26.15.1, which fixes CVE-2026-143945 (memory corruption in `JSON.parse()` in Node.js 26 up to 26.15.0); a copy on the floating `node:26` tag can still build an affected image.
+[Porting note](docs/upgrades/0.46.4.md).
+
 ## 0.46.3 — 2026-11-28
 
 Production Compose sign-in is documented; the rename leaves Compose ports alone, reads test ports, re-points Guide `verified:` shas, keeps kit-history phrases (fixing `detach.sh`'s "already detached" check) and stops flagging eval baselines; checklist letters match and plugin-or-app guidance agrees.
